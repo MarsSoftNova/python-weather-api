@@ -1,0 +1,248 @@
+[
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Query",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_weather_data",
+        "importPath": "app.services.weather_service",
+        "description": "app.services.weather_service",
+        "isExtraImport": true,
+        "detail": "app.services.weather_service",
+        "documentation": {}
+    },
+    {
+        "label": "save_weather_data",
+        "importPath": "app.services.deploy_service",
+        "description": "app.services.deploy_service",
+        "isExtraImport": true,
+        "detail": "app.services.deploy_service",
+        "documentation": {}
+    },
+    {
+        "label": "log_event",
+        "importPath": "app.services.db_service",
+        "description": "app.services.db_service",
+        "isExtraImport": true,
+        "detail": "app.services.db_service",
+        "documentation": {}
+    },
+    {
+        "label": "boto3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "boto3",
+        "description": "boto3",
+        "detail": "boto3",
+        "documentation": {}
+    },
+    {
+        "label": "uuid",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uuid",
+        "description": "uuid",
+        "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "aiohttp",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "aiohttp",
+        "description": "aiohttp",
+        "detail": "aiohttp",
+        "documentation": {}
+    },
+    {
+        "label": "cache",
+        "importPath": "app.cache",
+        "description": "app.cache",
+        "isExtraImport": true,
+        "detail": "app.cache",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "importPath": "app.routes.weather",
+        "description": "app.routes.weather",
+        "isExtraImport": true,
+        "detail": "app.routes.weather",
+        "documentation": {}
+    },
+    {
+        "label": "ClientError",
+        "importPath": "botocore.exceptions",
+        "description": "botocore.exceptions",
+        "isExtraImport": true,
+        "detail": "botocore.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "kind": 5,
+        "importPath": "app.routes.weather",
+        "description": "app.routes.weather",
+        "peekOfCode": "router = APIRouter()\n@router.get(\"/weather\")\nasync def get_weather_data(city: str = Query(..., description=\"City to fetch weather data for\")):\n  try:\n    data, cache_hit = await fetch_weather_data(city)\n    if not cache_hit:\n      file_path = save_weather_data(city, data)\n      log_event(city, file_path)\n    return data\n  except Exception as e:",
+        "detail": "app.routes.weather",
+        "documentation": {}
+    },
+    {
+        "label": "log_event",
+        "kind": 2,
+        "importPath": "app.services.db_service",
+        "description": "app.services.db_service",
+        "peekOfCode": "def log_event(city: str, file_path: str):\n    # Initialize DynamoDB resource\n    dynamodb = boto3.resource(\n        \"dynamodb\",\n        aws_access_key_id=Config.AWS_ACCESS_KEY_ID,\n        aws_secret_access_key=Config.AWS_SECRET_ACCESS_KEY,\n        region_name=Config.AWS_REGION\n    )\n    # Access the DynamoDB table\n    table = dynamodb.Table(Config.DYNAMODB_TABLE_NAME)",
+        "detail": "app.services.db_service",
+        "documentation": {}
+    },
+    {
+        "label": "save_weather_data",
+        "kind": 2,
+        "importPath": "app.services.deploy_service",
+        "description": "app.services.deploy_service",
+        "peekOfCode": "def save_weather_data(city: str, data: dict):\n    timestamp = int(time.time())  # Ensuring timestamp is an integer for filenames\n    file_path = os.path.join(Config.LOCAL_STORAGE_PATH, f\"{city}_{timestamp}.json\")\n    os.makedirs(os.path.dirname(file_path), exist_ok=True)\n    # Save Locally ./data\n    with open(file_path, \"w\") as f:\n        json.dump(data, f)\n    # Upload to S3 Bucket\n    try:\n        s3 = boto3.client(",
+        "detail": "app.services.deploy_service",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_URL",
+        "kind": 5,
+        "importPath": "app.services.weather_service",
+        "description": "app.services.weather_service",
+        "peekOfCode": "BASE_URL = \"https://api.openweathermap.org/data/2.5/weather\"\nasync def fetch_weather_data(city: str):\n  if city in cache and time.time() - cache[city]['timestamp'] < 300:\n    return cache[city]['data'], True\n  async with aiohttp.ClientSession() as session:\n    async with session.get(BASE_URL, params={\"q\":city, \"appid\":Config.API_KEY}) as response:\n      if response.status != 200:\n        raise ValueError(\"City not found\")\n      data = await response.json()\n      # print(response.status, data[\"main\"])",
+        "detail": "app.services.weather_service",
+        "documentation": {}
+    },
+    {
+        "label": "cache",
+        "kind": 5,
+        "importPath": "app.cache",
+        "description": "app.cache",
+        "peekOfCode": "cache = {}",
+        "detail": "app.cache",
+        "documentation": {}
+    },
+    {
+        "label": "Config",
+        "kind": 6,
+        "importPath": "app.config",
+        "description": "app.config",
+        "peekOfCode": "class Config:\n  API_KEY = os.getenv('API_KEY')\n  S3_BUCKET_NAME = os.getenv('S3_BUCKET_NAME')\n  AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')\n  AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')\n  LOCAL_STORAGE_PATH = os.getenv('LOCAL_STORAGE_PATH')\n  AWS_REGION = os.getenv(\"AWS_REGION\")\n  DYNAMODB_TABLE_NAME = os.getenv(\"DYNAMODB_TABLE_NAME\")",
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app.main",
+        "description": "app.main",
+        "peekOfCode": "app = FastAPI(title='Weather API', version='1.0.0')\napp.include_router(weather_router)",
+        "detail": "app.main",
+        "documentation": {}
+    },
+    {
+        "label": "create_weather_logs_table",
+        "kind": 2,
+        "importPath": "scripts.create_table",
+        "description": "scripts.create_table",
+        "peekOfCode": "def create_weather_logs_table():  # Create a DynamoDB table to store weather logs\n  dynamodb = boto3.client(\n    \"dynamodb\",\n    region_name = Config.AWS_REGION,\n    aws_access_key_id = Config.AWS_ACCESS_KEY_ID,\n    aws_secret_access_key = Config.AWS_SECRET_ACCESS_KEY\n  )\n  try:\n    response = dynamodb.create_table(\n      TableName = Config.DYNAMODB_TABLE_NAME,",
+        "detail": "scripts.create_table",
+        "documentation": {}
+    }
+]
